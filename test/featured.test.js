@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseFeatured,config} from '../lib/crawler.js';
+const cfg=config({SOURCE_ORIGINS:'https://catalog.example'});const origin=cfg.origins[0];
+test('featured preserves explicitly labelled source order and excludes series',()=>{const cards=['Z','A'].map(n=>'<article class="entry movie"><h3>'+n+'</h3><a class="stretched-link" href="/'+n+'"></a></article>').join('');const x=parseFeatured('<section><h2>فیلم های برتر</h2>'+cards+'</section>',origin,cfg);assert.deepEqual(x.results.map(r=>r.title),['Z','A']);});
+test('featured fails closed if source section is unrecognized',()=>assert.throws(()=>parseFeatured('<h1>Homepage</h1>',origin,cfg),{code:'FEATURED_SCHEMA'}));

@@ -1,1 +1,14 @@
-{"name":"media-catalog-crawler","version":"1.0.0","private":true,"type":"module","engines":{"node":"22.x"},"scripts":{"test":"node --test","start":"node server.js","build":"node --check server.js && node --check lib/crawler.js && node --check api/catalog.js"}}
+{
+  "name": "media-catalog-crawler",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check lib/crawler.js && node --check api/catalog.js && node --check public/app.js"
+  }
+}

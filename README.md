@@ -27,3 +27,9 @@ Framework Other, Node 22, output public. Set a random API_KEY in all environment
 
 ## Verification
 Local tests use synthetic fixtures. Current upstream schema, selectors, actual download URLs, geographic access and live production behavior remain unverified. The parser is a lightweight HTML subset parser.
+
+## 1.1 Preview
+- `action=suggest&q=...`: debounced autocomplete UI with bounded results and stale request cancellation.
+- `action=featured`: only explicitly recognized movie section of live homepage, source order preserved. No fabricated fallback.
+- `action=source-check`: fixed-query connectivity diagnostic, only accessible in Vercel preview. Reports health, match for Shutter Island, and featured section recognition.
+- Live validation is a release gate. Existing source selectors remain unverified until a successful real response.
